@@ -3,23 +3,23 @@ resource "aws_fsx_windows_file_system" "fsx_windows_file_systems" {
 
   subnet_ids                        = each.value.subnet_ids
   throughput_capacity               = each.value.throughput_capacity
-  tags                              = each.value.tags
-  storage_type                      = each.value.storage_type
-  storage_capacity                  = each.value.storage_capacity
-  skip_final_backup                 = each.value.skip_final_backup
-  security_group_ids                = each.value.security_group_ids
-  region                            = each.value.region
-  preferred_subnet_id               = each.value.preferred_subnet_id
-  network_type                      = each.value.network_type
-  kms_key_id                        = each.value.kms_key_id
-  final_backup_tags                 = each.value.final_backup_tags
-  deployment_type                   = each.value.deployment_type
-  daily_automatic_backup_start_time = each.value.daily_automatic_backup_start_time
-  copy_tags_to_backups              = each.value.copy_tags_to_backups
-  backup_id                         = each.value.backup_id
-  automatic_backup_retention_days   = each.value.automatic_backup_retention_days
-  aliases                           = each.value.aliases
   active_directory_id               = each.value.active_directory_id
+  aliases                           = each.value.aliases
+  automatic_backup_retention_days   = each.value.automatic_backup_retention_days
+  backup_id                         = each.value.backup_id
+  copy_tags_to_backups              = each.value.copy_tags_to_backups
+  daily_automatic_backup_start_time = each.value.daily_automatic_backup_start_time
+  deployment_type                   = each.value.deployment_type
+  final_backup_tags                 = each.value.final_backup_tags
+  kms_key_id                        = each.value.kms_key_id
+  network_type                      = each.value.network_type
+  preferred_subnet_id               = each.value.preferred_subnet_id
+  region                            = each.value.region
+  security_group_ids                = each.value.security_group_ids
+  skip_final_backup                 = each.value.skip_final_backup
+  storage_capacity                  = each.value.storage_capacity
+  storage_type                      = each.value.storage_type
+  tags                              = each.value.tags
   tags_all                          = each.value.tags_all
   weekly_maintenance_start_time     = each.value.weekly_maintenance_start_time
 
@@ -52,6 +52,15 @@ resource "aws_fsx_windows_file_system" "fsx_windows_file_systems" {
       password_wo                            = self_managed_active_directory.value.password_wo
       password_wo_version                    = self_managed_active_directory.value.password_wo_version
       username                               = self_managed_active_directory.value.username
+    }
+  }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
     }
   }
 }
